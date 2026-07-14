@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governed AI Sandbox — Action Plan by Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A4A4A; --teal:#0F6B6B; --teal-soft:#E8F1F1; --paper:#FAFBFB; --card:#FFFFFF;
+    --text:#26302F; --muted:#5E6B6A; --line:#D9E4E3;
+    --amber:#B87400; --amber-bg:#FBF3E2; --azure:#3D5A80; --azure-bg:#E9EEF5;
+    --green:#1C7A4D; --green-bg:#E5F2EA; --credits:#7A4A9E; --credits-bg:#F0E9F7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--text);font-size:15px;line-height:1.55}
+
+  .layout{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+
+  /* ---- control-plane rail ---- */
+  aside{background:var(--ink);color:#DCEBEA;padding:34px 26px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7FB5B3}
+  aside h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.2;color:#fff;margin:10px 0 6px}
+  aside p.sub{font-size:12.5px;color:#A9C9C7;margin-bottom:26px}
+  .total{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 14px 16px;margin-bottom:26px}
+  .total .num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#fff}
+  .total .lbl{font-size:11.5px;color:#A9C9C7;letter-spacing:.04em;text-transform:uppercase}
+  .bar{height:5px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#5FD3C4;border-radius:3px;transition:width .35s ease}
+  nav a{display:flex;align-items:center;gap:10px;color:#CFE3E2;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:13.5px;margin-bottom:2px}
+  nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+  nav a:focus-visible{box-shadow:0 0 0 2px #5FD3C4}
+  nav .id{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7FB5B3;width:34px;flex:none}
+  nav .cnt{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8FBDBB}
+  aside .foot{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:#8FBDBB;line-height:1.6}
+
+  /* ---- main ---- */
+  main{padding:44px 52px 90px;max-width:1060px}
+  header.page h2{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.15}
+  header.page p{color:var(--muted);max-width:74ch;margin-top:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+  .chip{display:inline-flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:5px;white-space:nowrap}
+  .chip.ga{background:var(--green-bg);color:var(--green)}
+  .chip.preview{background:var(--amber-bg);color:var(--amber)}
+  .chip.e5{background:var(--teal-soft);color:var(--teal)}
+  .chip.azure{background:var(--azure-bg);color:var(--azure)}
+  .chip.credits{background:var(--credits-bg);color:var(--credits)}
+  .chip.owner{background:#EEF1F1;color:#4A5757}
+
+  section{margin-top:46px;scroll-margin-top:24px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+  .sec-head .code{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.08em}
+  .sec-head h3{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;color:var(--ink)}
+  .sec-head .prog{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+  .sec-note{font-size:13px;color:var(--muted);margin:8px 0 14px;max-width:80ch}
+
+  .item{display:grid;grid-template-columns:26px 58px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:8px;transition:border-color .15s}
+  .item:hover{border-color:var(--teal)}
+  .item.done{background:#F3F8F7}
+  .item.done .act{color:#6F8280;text-decoration:line-through;text-decoration-color:#A9C0BE}
+  .item input{width:17px;height:17px;margin-top:2px;accent-color:var(--teal);cursor:pointer}
+  .item input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .item .iid{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:var(--teal);padding-top:3px}
+  .item .act{font-weight:600;color:var(--ink);font-size:14.5px}
+  .item .det{font-size:13px;color:var(--muted);margin-top:3px;max-width:88ch}
+  .item .det code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--teal-soft);color:var(--ink);padding:1px 5px;border-radius:4px}
+  .item .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto}
+    main{padding:30px 20px 70px}
+    .item{grid-template-columns:24px 1fr}
+    .item .iid{grid-column:2;order:-1}
+  }
+  @media print{
+    aside{display:none}
+    .layout{display:block}
+    main{padding:0;max-width:none}
+    .item{break-inside:avoid;border-color:#bbb}
+    body{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside>
+  <div class="eyebrow">Securing AI Agents · Microsoft Stack</div>
+  <h1>Governed AI Sandbox<br>Action Plan</h1>
+  <p class="sub">EU AI Act &amp; OWASP (LLM 2025 / Agentic 2026) implementation — companion to the workshop documentation, July 2026.</p>
+
+  <div class="total">
+    <div class="num"><span id="tDone">0</span>/<span id="tAll">0</span></div>
+    <div class="lbl">actions completed</div>
+    <div class="bar"><i id="tBar"></i></div>
+  </div>
+
+  <nav id="nav" aria-label="Platforms"></nav>
+
+  <div class="foot">
+    Checkbox state lives in this browser session only and resets on reload — export or print (Ctrl+P) to keep a record.<br><br>
+    Item IDs (e.g. <span style="font-family:'JetBrains Mono',monospace">FND-03</span>) are stable references for the workshop record.
+  </div>
+</aside>
+
+<main>
+  <header class="page">
+    <h2>Action items by tool &amp; platform</h2>
+    <p>Dependency-ordered build actions for the governed sandbox: IT acts as the approving and monitoring function; Advanced Agent Creators build and deploy IT-approved services inside dedicated Foundry projects. Every item traces to the section reference shown in its detail line.</p>
+    <div class="legend" aria-label="Legend">
+      <span class="chip ga">GA</span>
+      <span class="chip preview">PREVIEW</span>
+      <span class="chip e5">M365 E5</span>
+      <span class="chip azure">AZURE METER</span>
+      <span class="chip credits">COPILOT CREDITS</span>
+      <span class="chip owner">OWNER</span>
+    </div>
+  </header>
+
+  <div id="sections"></div>
+</main>
+</div>
+
+<script>
+const DATA = [
+{
+ code:"AZP", title:"Azure Platform & Policy", note:"Subscription-level prerequisites and the enforcement backbone for “only IT-approved LLMs”.",
+ items:[
+  {id:"AZP-01",act:"Provision the sandbox Azure subscription with a budget alert",det:"Foundry consumption and the Defender AI plan are Azure-metered, outside E5 — budget them explicitly (§2).",chips:["azure","owner:IT platform"]},
+  {id:"AZP-02",act:"Activate Microsoft Purview pay-as-you-go billing",det:"Link an Azure subscription; required for Purview API evaluation paths and collection policies (§7.1).",chips:["azure","owner:IT platform"]},
+  {id:"AZP-03",act:"Assign policy “Foundry model deployments should only use approved models” with Effect = Deny",det:"Scope to the sandbox subscription or resource group; populate Allowed Publishers / Asset IDs. Asset IDs match as a prefix — add a trailing slash to pin a model, and include Microsoft plus every routable publisher if model router is used (§4.3).",chips:["ga","azure","owner:IT platform"]},
+  {id:"AZP-04",act:"Optionally assign the model eligibility policy (source / lifecycle status)",det:"Blocks e.g. Preview-lifecycle models. Usable in the sandbox; caveat it in production designs (§4.3).",chips:["preview","owner:IT platform"]}
+ ]},
+{
+ code:"FND", title:"Microsoft Foundry", note:"One IT-owned account; one project per creator team. Advanced Agent Creator ≡ Foundry User at project scope (§4.2).",
+ items:[
+  {id:"FND-01",act:"Create the IT-owned Foundry account (top-level resource) in the new portal experience",det:"Foundry projects only — the account is the management plane IT keeps; never give creator teams their own accounts (§4.1).",chips:["azure","owner:IT platform"]},
+  {id:"FND-02",act:"Create one Foundry project per Advanced Agent Creator team",det:"Projects are the isolation boundary for access control, files, agents and evaluations — the “dedicated project space” of the operating model (§4.1).",chips:["owner:IT platform"]},
+  {id:"FND-03",act:"Assign roles per the alignment matrix",det:"Creators → Foundry User (project scope); team leads → Foundry Project Manager; project managed identity → Foundry User (account scope); consumers → Foundry Agent Consumer. Note the rename from the Azure AI * role names; IaC pipelines must assign roles explicitly (§4.2).",chips:["owner:IT platform"]},
+  {id:"FND-04",act:"Define the default guardrail policy: content filters + Prompt Shields set to block",det:"Apply to every approved deployment; creator requests to relax filters are change requests, not self-service (§4.4).",chips:["ga","owner:IT platform"]},
+  {id:"FND-05",act:"Enable Spotlighting on document-attack controls for agents processing third-party content",det:"Base-64 tags untrusted documents as lower-trust. Watch token inflation and input-size limits; Chat Completions API only (§13.2).",chips:["preview","owner:IT platform"]},
+  {id:"FND-06",act:"Set the tool-response guardrail intervention point on agents consuming external content",det:"The ASI01/ASI02 seam — inspect what tools return before it steers planning (§13.2).",chips:["owner:IT platform"]},
+  {id:"FND-07",act:"Use EU Data Zone deployment types where EU processing is required",det:"DataZoneStandard / DataZoneProvisionedManaged on an EU-region resource; Global types may process prompts anywhere. Data at rest follows resource geography regardless (§1.4).",chips:["ga","owner:IT platform"]},
+  {id:"FND-08",act:"Enforce Entra-ID-only auth on storage and data connections; disable key auth",det:"Precondition for Purview policy attachment and a standing Defender recommendation (§5.1, §8.2).",chips:["owner:IT platform"]},
+  {id:"FND-09",act:"Wire agent evaluators into the approval gate",det:"Intent resolution, tool-call accuracy, task adherence — gate criteria, not optional hygiene; task adherence is the measurable counterpart of ASI01 (§13.2).",chips:["owner:Creator + IT"]}
+ ]},
+{
+ code:"ENT", title:"Microsoft Entra ID", note:"The agent identity plane — no agent operates without a registered, owned, sponsored identity (§6).",
+ items:[
+  {id:"ENT-01",act:"Baseline-inventory existing service principals and agent-origin identities",det:"Flag Copilot Studio / Power Automate / Foundry provenance; identify ownerless and sponsorless principals (§6.2).",chips:["e5","owner:Identity"]},
+  {id:"ENT-02",act:"Define the agent naming convention and create custom security attributes",det:"AgentApprovalStatus, AgentRiskTier, AgentBusinessOwner, AgentDataClassification — the policy hooks for everything downstream (§6.2).",chips:["owner:Identity"]},
+  {id:"ENT-03",act:"Create the deny-by-default Conditional Access policy targeting All agent identities",det:"Grant = Block with an (initially empty) exclusion group for approved agents. Highest-impact identity control in the design (§6.2).",chips:["preview","e5","owner:Identity"]},
+  {id:"ENT-04",act:"Enable Identity Protection risk detection and risk-based CA for agent identities",det:"Route high-risk events into the SOC alert flow (§6.2).",chips:["e5","owner:Identity"]},
+  {id:"ENT-05",act:"Enable the Agent Registry; create Sandbox and Quarantined collections",det:"Registry = authoritative inventory; collections carry policy scoping (100-agent preview limit per collection) (§6.2).",chips:["preview","owner:Identity"]},
+  {id:"ENT-06",act:"Stand up the agent approval and decommissioning runbook",det:"Request → review → blueprint/identity with owner + sponsor → Approved attribute → CA exclusion → access package. Decommission via 30-day quarantine. Foundry project access and identity approval are two gates of one process (§6.2).",chips:["owner:Identity + IT"]},
+  {id:"ENT-07",act:"Add CA named-location constraints for non-EU Advanced Agent Creators",det:"Access-origin control at authentication time — not a residency or data-flow control; pair with FND-07 and PUR-04 (§1.4).",chips:["e5","owner:Identity"]}
+ ]},
+{
+ code:"PUR", title:"Microsoft Purview", note:"Visibility, classification, DLP and the compliance evidence base for both Foundry and Copilot Studio interactions (§7, §9).",
+ items:[
+  {id:"PUR-01",act:"Enable “data security for AI interactions” for the sandbox subscription",det:"One-time toggle under Defender for Cloud → AI services settings; lets Purview capture Foundry prompts/responses. Requires Purview licence — not part of the Defender plan (§7.1).",chips:["e5","owner:SecOps"]},
+  {id:"PUR-02",act:"Run the DSPM for AI one-click policies",det:"“Secure data in Azure AI apps and agents” + “Secure interactions from enterprise apps”; for Copilot Studio add “Detect risky interactions in AI apps” and “Detect unethical behavior in AI” (§7.1, §9.2).",chips:["e5","owner:SecOps"]},
+  {id:"PUR-03",act:"Verify reports and activity explorer after ~1 day of traffic",det:"Enterprise AI apps report (Foundry) and Copilot experiences & agents report (Copilot Studio); drill into prompt/response detail (§7.1).",chips:["e5","owner:SecOps"]},
+  {id:"PUR-04",act:"Keep the Content Explorer Content Viewer role group minimal, audited — and EU-based",det:"Raw prompt/response visibility decoupled from build rights; the Purview leg of the non-EU-creator posture (§1.4, §7.1).",chips:["owner:SecOps"]},
+  {id:"PUR-05",act:"Create the prompt-blocking DLP rule for Purview-integrated AI apps",det:"New-DlpComplianceRule scoped to the Entra-registered app; honoured by apps integrating computeProtectionScopes / processContent. Not a universal interception of Foundry traffic (§7.2).",chips:["e5","azure","owner:SecOps"]},
+  {id:"PUR-06",act:"Scope the M365-Copilot-location DLP policy for Copilot Studio agents",det:"Restricts agents in Teams/SharePoint/M365 Copilot from processing content with a specified sensitivity label — SharePoint knowledge sources currently. Distinct mechanism from PUR-05; never present them interchangeably (§9.2).",chips:["e5","owner:SecOps"]},
+  {id:"PUR-07",act:"Activate the Insider Risk “Risky AI usage” template and Communication Compliance coverage",det:"IRM signals feed Defender XDR and Adaptive Protection (CC → IRM → Adaptive Protection → DLP chain) (§7.3).",chips:["e5","owner:SecOps"]},
+  {id:"PUR-08",act:"Create retention policies for both AI locations",det:"Enterprise AI apps (Foundry) and Microsoft Copilot Experiences (Copilot Studio), sized for EU AI Act Art. 26 log retention (≥ 6 months) (§7.3, §9.2).",chips:["e5","owner:SecOps"]},
+  {id:"PUR-09",act:"Activate the EU AI Act assessment in Compliance Manager and connect Foundry sync",det:"Use one of the three free E5 premium regulation slots; syncing the 15 automated Foundry evaluation actions needs Foundry Project Manager or Foundry User on the account. Attach control evidence as you complete this list (§7.4).",chips:["e5","owner:Compliance"]}
+ ]},
+{
+ code:"DEF", title:"Microsoft Defender", note:"Threat detection for Foundry AI workloads and XDR correlation. Coverage boundary: this plan does not monitor Copilot Studio runtime (§8, §9.2).",
+ items:[
+  {id:"DEF-01",act:"Enable the Defender for Cloud “AI services” plan on the sandbox subscription",det:"Owner or Contributor required. Azure consumption — not an E5 entitlement (§8.1).",chips:["ga","azure","owner:SecOps"]},
+  {id:"DEF-02",act:"Turn on suspicious prompt evidence",det:"Alerts then include the suspicious prompt/response segments (sensitive data redacted) for SOC triage (§8.1).",chips:["owner:SecOps"]},
+  {id:"DEF-03",act:"Review and act on AI posture recommendations",det:"Entra-ID-for-storage connections; human-in-the-loop for MCP tool actions on XPIA-exposed agents — the technical hook for Art. 14 oversight (§8.2).",chips:["preview","owner:SecOps"]},
+  {id:"DEF-04",act:"Confirm AI alerts correlate into Defender XDR incidents",det:"Jailbreak/XPIA, credential theft, anomalous tool invocation, LLM reconnaissance (preview); IRM risky-AI signals land in the same portal (§8.2).",chips:["e5","owner:SecOps"]},
+  {id:"DEF-05",act:"Optionally forward Defender alerts and audit data to Microsoft Sentinel",det:"Custom analytics/SOAR; ingestion is metered — decide scope deliberately (§9.1).",chips:["azure","owner:SecOps"]}
+ ]},
+{
+ code:"CPS", title:"Copilot Studio & Power Platform", note:"Maker-built agents share the Purview and Entra planes but have their own metering and admin surface (§9.2–9.3).",
+ items:[
+  {id:"CPS-01",act:"Confirm Copilot Studio auditing and transcript capture",det:"CopilotInteraction events in the unified audit log (metadata + thread ID); transcripts viewable via DSPM for AI; users need an assigned M365 licence for capture (§9.2).",chips:["e5","owner:SecOps"]},
+  {id:"CPS-02",act:"Build Sentinel analytics rules over the Copilot Studio audit stream",det:"Alerting parity with Foundry: agent-configuration changes, publishing events, interaction anomalies (§9.2).",chips:["azure","owner:SecOps"]},
+  {id:"CPS-03",act:"Verify Copilot Studio agents appear with Entra Agent IDs",det:"Auto-created; sign-in activity visible in Entra — pulls them into the ENT-03 deny-by-default CA and registry governance (§9.2).",chips:["preview","owner:Identity"]},
+  {id:"CPS-04",act:"Allocate Copilot Credits per environment in the Power Platform admin center",det:"Tenant-pooled prepaid packs and/or a PAYG Azure billing plan; forecast with the agent usage estimator — unused credits do not carry over (§9.3).",chips:["credits","owner:IT platform"]},
+  {id:"CPS-05",act:"Set per-agent monthly credit limits and confirm the agent off switch",det:"PPAC → Licensing → Copilot Studio → Manage Agents (Within/Nearing/Over-limit status). Native blast-radius containment — the Copilot Studio counterpart of LLM10/ASI08 (§9.3).",chips:["credits","owner:IT platform"]},
+  {id:"CPS-06",act:"Add the PPAC Copilot hub to the weekly review agenda",det:"Tenant-level recommendations and alerts alongside DSPM reports and the registry delta (§10).",chips:["owner:IT platform"]}
+ ]},
+{
+ code:"VAL", title:"Validation & Workshop Output", note:"Prove the governance model works, then capture the design decisions as the client's sandbox design record (§11).",
+ items:[
+  {id:"VAL-01",act:"Blocked deployment test: attempt an unapproved model as a creator",det:"Expect the Deploy action disabled with the policy reason and the “Models blocked by IT Admin” dialog.",chips:["owner:Creator"]},
+  {id:"VAL-02",act:"Isolation test: attempt cross-project access",det:"Creator in Project A must not read agents, files or evaluations in Project B.",chips:["owner:Creator"]},
+  {id:"VAL-03",act:"Injection test: send a jailbreak prompt at a sandbox agent",det:"Prompt Shields blocks; Defender alert fires with prompt evidence; Purview Audit records the interaction.",chips:["owner:SecOps"]},
+  {id:"VAL-04",act:"Classification test: prompt containing a test sensitive information type",det:"Appears classified in the DSPM activity explorer.",chips:["owner:SecOps"]},
+  {id:"VAL-05",act:"Identity test: sign in an unapproved agent identity",det:"Blocked by the deny-by-default CA policy at authentication.",chips:["owner:Identity"]},
+  {id:"VAL-06",act:"Evidence test: reconstruct scenario VAL-03 end to end",det:"Who prompted what, what the model returned, what the guardrail did, what the SOC saw — the incident-response demo.",chips:["owner:SecOps"]},
+  {id:"VAL-07",act:"Red-team run: AI Red Teaming Agent against a deliberately weak agent",det:"Review the findings report; feed results back into guardrail defaults (§13.2).",chips:["preview","owner:SecOps"]},
+  {id:"VAL-08",act:"Capture the sandbox design record",det:"Allowlist contents, risk-tier taxonomy, approval SLA, guardrail defaults, retention period, Content Viewer membership — the workshop's tangible output.",chips:["owner:All"]}
+ ]}
+];
+
+const chipMeta = {
+  ga:["ga","GA"], preview:["preview","PREVIEW"], e5:["e5","M365 E5"],
+  azure:["azure","AZURE METER"], credits:["credits","COPILOT CREDITS"]
+};
+
+const secWrap = document.getElementById('sections');
+const nav = document.getElementById('nav');
+let total = 0;
+
+DATA.forEach(sec=>{
+  total += sec.items.length;
+  const s = document.createElement('section');
+  s.id = sec.code;
+  s.innerHTML = `
+    <div class="sec-head">
+      <span class="code">${sec.code}</span>
+      <h3>${sec.title}</h3>
+      <span class="prog" id="p-${sec.code}">0/${sec.items.length}</span>
+    </div>
+    <p class="sec-note">${sec.note}</p>`;
+  sec.items.forEach(it=>{
+    const chips = it.chips.map(c=>{
+      if(c.startsWith("owner:")) return `<span class="chip owner">${c.slice(6).toUpperCase()}</span>`;
+      const m = chipMeta[c]; return `<span class="chip ${m[0]}">${m[1]}</span>`;
+    }).join('');
+    const row = document.createElement('label');
+    row.className = 'item'; row.dataset.sec = sec.code;
+    row.innerHTML = `
+      <input type="checkbox" aria-label="Mark ${it.id} complete">
+      <span class="iid">${it.id}</span>
+      <span>
+        <span class="act">${it.act}</span>
+        <span class="det" style="display:block">${it.det}</span>
+        <span class="chips">${chips}</span>
+      </span>`;
+    s.appendChild(row);
+  });
+  secWrap.appendChild(s);
+
+  const a = document.createElement('a');
+  a.href = '#'+sec.code;
+  a.innerHTML = `<span class="id">${sec.code}</span> ${sec.title} <span class="cnt" id="n-${sec.code}">0/${sec.items.length}</span>`;
+  nav.appendChild(a);
+});
+
+document.getElementById('tAll').textContent = total;
+
+document.addEventListener('change', e=>{
+  if(e.target.type !== 'checkbox') return;
+  const row = e.target.closest('.item');
+  row.classList.toggle('done', e.target.checked);
+  const code = row.dataset.sec;
+  const boxes = [...document.querySelectorAll(`.item[data-sec="${code}"] input`)];
+  const done = boxes.filter(b=>b.checked).length;
+  document.getElementById('p-'+code).textContent = `${done}/${boxes.length}`;
+  document.getElementById('n-'+code).textContent = `${done}/${boxes.length}`;
+  const allDone = document.querySelectorAll('.item input:checked').length;
+  document.getElementById('tDone').textContent = allDone;
+  document.getElementById('tBar').style.width = (allDone/total*100)+'%';
+});
+</script>
+</body>
+</html>
